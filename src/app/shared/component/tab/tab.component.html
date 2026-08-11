@@ -1,0 +1,24 @@
+
+
+
+<div class="nav-pills nav mt-4">
+   <li class="nav-item" 
+   *ngFor="let skill of skills"
+   (click)="onClick(skill.heading)" >
+    <a href="javascript:;" class="nav-link border-warning" [ngClass]="{
+        active : selectSkill === skill.heading
+    }">
+    {{skill.heading | titlecase}}
+    </a>
+   </li>
+
+</div>
+<hr>
+
+<div class="card">
+    <ng-container *ngFor="let skill of skills">
+        <div [innerHtml]="skill.content" *ngIf="selectSkill === skill.heading" class="card-body">
+            {{skill.content}}
+        </div>
+    </ng-container>
+</div>
